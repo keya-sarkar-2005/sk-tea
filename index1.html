@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S K Tea Merchants</title>
+  <style>
+    :root {
+      --green: #1F7A4D;
+      --light-green: #e9f5ef;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body {
+      background: white;
+      color: #222;
+    }
+    header {
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+    }
+    header h1 {
+      color: var(--green);
+    }
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+    .hero {
+      background: var(--light-green);
+      padding: 80px 40px;
+      text-align: center;
+    }
+    .hero h2 {
+      font-size: 42px;
+      color: var(--green);
+    }
+    .hero p {
+      margin: 20px 0;
+      font-size: 18px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: var(--green);
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      margin-top: 10px;
+    }
+    section {
+      padding: 60px 40px;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--green);
+      font-size: 32px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      border: 1px solid #eee;
+      padding: 25px;
+      text-align: center;
+      border-radius: 6px;
+    }
+    .card h3 {
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    .price {
+      font-weight: bold;
+      margin: 10px 0;
+    }
+    footer {
+      background: #111;
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+    footer p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>S K Tea Merchants</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h2>Pure Teas. Timeless Traditions.</h2>
+  <p>Discover authentic teas across all six true tea categories.</p>
+  <a href="#shop" class="btn">Shop Now</a>
+</section>
+
+<section id="shop">
+  <h2 class="section-title">Our Tea Categories</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>White Tea</h3>
+      <p>Least processed, delicate flavor</p>
+      <div class="price">₹699</div>
+      <button class="btn" onclick="addToCart('White Tea', 699)">Add to Cart</button>
+    </div>
+    </div>
+    <div class="card">
+      <h3>Yellow Tea</h3>
+      <p>Rare tea with rich depth</p>
+      <div class="price">₹899</div>
+      <button class="btn" onclick="addToCart('Yellow Tea', 899)">Add to Cart</button>
+    </div>
+    </div>
+    <div class="card">
+      <h3>Green Tea</h3>
+      <p>Fresh, vegetal, unoxidized</p>
+      <div class="price">₹349</div>
+      <button class="btn" onclick="addToCart('Green Tea', 349)">Add to Cart</button>
+    </div>
+    </div>
+    <div class="card">
+      <h3>Oolong Tea</h3>
+      <p>Partially oxidized & complex</p>
+      <div class="price">From ₹549</div>
+    </div>
+    <div class="card">
+      <h3>Black Tea</h3>
+      <p>Strong, bold & energizing</p>
+      <div class="price">From ₹299</div>
+    </div>
+    <div class="card">
+      <h3>Dark Tea (Hei Cha)</h3>
+      <p>Post‑fermented & earthy</p>
+      <div class="price">From ₹649</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Us</h2>
+  <p style="max-width:800px;margin:auto;text-align:center;line-height:1.6">
+    At S K Tea Merchants, we believe tea is more than a beverage — it is a tradition.
+    We bring you carefully sourced teas across all six true tea categories, ensuring purity,
+    freshness, and authentic taste in every cup.
+  </p>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact Us</h2>
+  <p style="text-align:center">Email: support@skteamerchants.com</p>
+  <p style="text-align:center">Phone: +91-XXXXXXXXXX</p>
+</section>
+
+<footer>
+  <p>© 2025 S K Tea Merchants</p>
+  <p>Pure • Authentic • Trusted</p>
+</footer>
+
+<script>
+  // Simple Cart Logic (Frontend Demo)
+  const cart = [];
+
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    alert(name + " added to cart");
+    renderCart();
+  }
+
+  function renderCart() {
+    const cartDiv = document.getElementById('cart-items');
+    const totalDiv = document.getElementById('cart-total');
+    if (!cartDiv) return;
+
+    cartDiv.innerHTML = '';
+    let total = 0;
+
+    cart.forEach((item, index) => {
+      total += item.price;
+      const p = document.createElement('p');
+      p.textContent = `${index + 1}. ${item.name} - ₹${item.price}`;
+      cartDiv.appendChild(p);
+    });
+
+    totalDiv.textContent = 'Total: ₹' + total;
+  }
+</script>
+
+</body>
+</html>
